@@ -5,7 +5,7 @@
 **Lightweight userscript for keeping long `gemini.google.com` sessions fast and responsive.**
 
 <p>
-  <a href="https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Turbo-Optimizer/main/Gemini-Web-Turbo-Optimizer.js">
+  <a href="https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Optimizer/main/Gemini-Web-Optimizer.js">
     <img src="https://img.shields.io/badge/Install_Script-v1.0.0-22c55e?style=for-the-badge&logo=javascript&logoColor=000000" alt="Install Script v1.0.0" />
   </a>
   <img src="https://img.shields.io/badge/Target-gemini.google.com-3b82f6?style=for-the-badge" alt="Target" />
@@ -71,7 +71,7 @@
 ## Install
 
 1. Install **[Violentmonkey](https://violentmonkey.github.io/)** *(recommended)* or **[Tampermonkey](https://www.tampermonkey.net/)**.
-2. Open **[`Gemini-Web-Turbo-Optimizer.js`](./Gemini-Web-Turbo-Optimizer.js)**, copy the script (or click **Raw**), and add it to your userscript manager.
+2. Open **[`Gemini-Web-Optimizer.js`](./Gemini-Web-Optimizer.js)**, copy the script (or click **Raw**), and add it to your userscript manager.
 3. Reload `https://gemini.google.com/`.
 
 > [!TIP]
@@ -130,7 +130,7 @@ Accessible from the Violentmonkey / Tampermonkey toolbar icon on `gemini.google.
 
 ## Configuration
 
-Edit the `DEFAULTS` object at the top of [`Gemini-Web-Turbo-Optimizer.js`](./Gemini-Web-Turbo-Optimizer.js):
+Edit the `DEFAULTS` object at the top of [`Gemini-Web-Optimizer.js`](./Gemini-Web-Optimizer.js):
 
 | Key | Default | Description |
 | :--- | :---: | :--- |
