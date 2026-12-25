@@ -5,13 +5,16 @@
 **Lightweight userscript for keeping long `gemini.google.com` sessions fast and responsive.**
 
 <p>
-  <a href="[https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Optimizer/main/Gemini-Web-Optimizer.js](https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Optimizer/main/Gemini-Web-Optimizer.js)">
-    <img src="[https://img.shields.io/badge/Install_Script-v1.0.0-22c55e?style=for-the-badge&logo=javascript&logoColor=000000](https://img.shields.io/badge/Install_Script-v1.0.0-22c55e?style=for-the-badge&logo=javascript&logoColor=000000)" alt="Install Script v1.0.0" />
+  <a href="https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Optimizer/main/Gemini-Web-Optimizer.js">
+    <img src="https://img.shields.io/badge/Install_Script-v1.0.0-22c55e?style=for-the-badge&amp;logo=javascript&amp;logoColor=000000" alt="Install Script v1.0.0" />
   </a>
-  <img src="[https://img.shields.io/badge/Target-gemini.google.com-3b82f6?style=for-the-badge](https://img.shields.io/badge/Target-gemini.google.com-3b82f6?style=for-the-badge)" alt="Target" />
-  <img src="[https://img.shields.io/badge/Runtime-100%25_Client--Side-14b8a6?style=for-the-badge](https://img.shields.io/badge/Runtime-100%25_Client--Side-14b8a6?style=for-the-badge)" alt="Client-Side" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Target-gemini.google.com-3b82f6?style=for-the-badge" alt="Target: gemini.google.com" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Runtime-100%25_Client--Side-14b8a6?style=for-the-badge" alt="Runtime: 100% Client-Side" />
+  &nbsp;
   <a href="./LICENSE">
-    <img src="[https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)" alt="MIT License" />
+    <img src="https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge" alt="MIT License" />
   </a>
 </p>
 
