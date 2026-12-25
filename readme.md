@@ -1,76 +1,92 @@
+<div align="center">
+
 # Gemini Web Turbo Optimizer
 
-![version](https://img.shields.io/badge/version-v1.0.0-4ade80?style=flat-square)
-![target](https://img.shields.io/badge/target-gemini.google.com-8ab4f8?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-gray?style=flat-square)
+**Lightweight userscript for keeping long `gemini.google.com` sessions fast and responsive.**
 
-A local userscript that keeps long `gemini.google.com` sessions responsive by trimming older turns, capping tall code blocks, and stripping `backdrop-filter` blur.
+<p>
+  <a href="https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Turbo-Optimizer/main/Gemini-Web-Turbo-Optimizer.js">
+    <img src="https://img.shields.io/badge/Install_Script-v1.0.0-22c55e?style=for-the-badge&logo=javascript&logoColor=000000" alt="Install Script v1.0.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Target-gemini.google.com-3b82f6?style=for-the-badge" alt="Target" />
+  <img src="https://img.shields.io/badge/Runtime-100%25_Client--Side-14b8a6?style=for-the-badge" alt="Client-Side" />
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
 
-*Unofficial tool. Not affiliated with or endorsed by Google.*
+<p>
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#what-it-does">Features</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#shortcuts">Shortcuts</a> &nbsp;·&nbsp;
+  <a href="#configuration">Configuration</a> &nbsp;·&nbsp;
+  <a href="./setup.md">Setup Guide</a>
+</p>
+
+</div>
+
+> [!NOTE]
+> **Unofficial tool.** Not affiliated with, endorsed by, or sponsored by Google.
+
+---
+
+## What It Does
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Old-Turn Trimming</b><br/>
+      Hides conversation turns older than <code>keepTurns</code> (default <code>5</code>) with <code>display: none</code> to cut off-screen DOM layout cost in long threads.
+    </td>
+    <td width="50%" valign="top">
+      <b>Staged Chat Open</b><br/>
+      Paints the latest <code>2</code> turns first when switching chats, then restores the remaining kept turns after <code>400ms</code> without shifting scroll position.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Smart Code Block Caps</b><br/>
+      Applies <code>18px</code> rounded shells (light &amp; dark theme), caps tall blocks at <code>58vh</code>, and starts large older code blocks as a <code>190px</code> preview with <b>Preview/Expand</b> and <b>Full/Cap</b> toggles.
+    </td>
+    <td width="50%" valign="top">
+      <b>No Backdrop Blur</b><br/>
+      Strips expensive GPU <code>backdrop-filter</code> blur rules across the page while keeping native UI animations intact.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Upward Scroll Clamp</b><br/>
+      Uses a passive, <code>requestAnimationFrame</code>-throttled listener to prevent scrolling past the first visible turn when trimming is active.
+    </td>
+    <td width="50%" valign="top">
+      <b>Draggable Floating Toggle</b><br/>
+      Move the <code>Optimize Gemini UI: ON/OFF</code> pill anywhere on screen. Includes a quick <code>+N hidden / Hide older</code> button and persists coordinates across reloads.
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Install
 
-1. Install [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/).
-2. Open [`gemini-web-turbo-optimizer.user.js`](./gemini-web-turbo-optimizer.user.js) and click **Raw**.
-3. Confirm the installation prompt in your userscript manager and reload `gemini.google.com`.
+1. Install **[Violentmonkey](https://violentmonkey.github.io/)** *(recommended)* or **[Tampermonkey](https://www.tampermonkey.net/)**.
+2. Open **[`Gemini-Web-Turbo-Optimizer.js`](./Gemini-Web-Turbo-Optimizer.js)**, copy the script (or click **Raw**), and add it to your userscript manager.
+3. Reload `https://gemini.google.com/`.
 
-Manual instructions are in [SETUP.md](./SETUP.md).
+> [!TIP]
+> Need step-by-step instructions? See **[setup.md](./setup.md)**.
 
-## What it does
+---
 
-- **Old-turn trimming:** Hides turns older than `keepTurns` (`5` by default) using `display: none` so the browser spends less time laying out off-screen DOM nodes.
-- **Staged chat open:** Paints the latest `2` turns first when switching to a chat, then restores the rest after `400ms` without jumping the scroll position.
-- **Code block caps:**
-  - Rounds the outer shell (`18px`) in both light and dark themes.
-  - Caps tall `<pre>` blocks at `58vh` with internal scrollbars.
-  - Starts large code blocks in older turns as a `190px` preview, with **Preview / Expand** and **Full / Cap** buttons.
-- **No backdrop blur:** Disables `backdrop-filter` across the page while leaving normal animations intact.
-- **Upward scroll clamp:** Keeps scroll inside the visible turns when trimming is enabled (passive, `requestAnimationFrame`-throttled).
-- **Lazy media:** Sets `loading="lazy"` and `decoding="async"` on images in older turns.
-- **Floating toggle:** Draggable `Optimize Gemini UI: ON/OFF` pill with a quick `+N hidden` / `Hide older` button. Position persists across reloads.
+## Architecture
 
-## Shortcuts
-
-Uses `e.code` so shortcuts work on Windows, Linux, and macOS.
-
-| Keys | Action |
-| :--- | :--- |
-| `Alt + Shift + O` | Toggle optimizer ON / OFF |
-| `Alt + Shift + T` | Show / hide older turns |
-| `Alt + Shift + G` | Toggle backdrop blur removal |
-| `Alt + Shift + F` | Compact / expand all large code blocks |
-
-Individual toggles and `Reset Floating Button Position` are also available from the Violentmonkey/Tampermonkey extension menu.
-
-## Config
-
-Edit `DEFAULTS` at the top of `gemini-web-turbo-optimizer.user.js`:
-
-| Key | Default | Notes |
-| :--- | :--- | :--- |
-| `enabled` | `true` | Master toggle |
-| `noAnim` | `true` | Disables `backdrop-filter` blur only |
-| `capCodeHeight` | `true` | Caps code block height at `58vh` |
-| `compactOldCode` | `true` | Previews large code in older turns at `190px` |
-| `trimOldTurns` | `true` | Hides turns older than `keepTurns` |
-| `scrollLimit` | `true` | Clamps upward scroll to the first visible turn |
-| `keepTurns` | `5` | Recent turns kept visible (min `2`) |
-| `firstPaintTurns` | `2` | Turns painted immediately on chat open |
-| `largeSpanCount` | `200` | Syntax token (`<span>`) threshold for large code (min `40`) |
-| `largeCharCount` | `2500` | Character fallback when no syntax spans exist (min `500`) |
-| `btnX` / `btnY` | `null` | Saved floating button coordinates |
-
-## Notes on implementation
-
-- Injects at `document-start` and scopes styles under `html.vm-enabled`.
-- Avoids setting `display`, `margin`, `border`, or `min-height` directly on Gemini's own wrappers so collapsed code blocks (such as behind *Show code*) do not leave empty gaps.
-- Handles newly added `.conversation-container` and `code-block` nodes immediately; batches everything else through `requestIdleCallback` (~200ms).
-- Skips collapsing the latest turn while a response is actively streaming.
-
-## Privacy
-
-Runs strictly client-side. No `fetch`/`XHR` calls, no external assets, no tracking. Uses `GM_getValue` / `GM_setValue` only for toggle states and button position.
-
-## License
-
-[MIT](./LICENSE)
+```mermaid
+flowchart LR
+    A["document-start"] --> B["Scoped CSS<br/>html.vm-enabled"]
+    A --> C["MutationObserver"]
+    C -->|"New turn / code-block"| D["Immediate pass<br/>before paint"]
+    C -->|"Other mutations"| E["Batched (~200ms)<br/>requestIdleCallback"]
+    D --> F{"Response<br/>streaming?"}
+    F -->|"Yes"| G["Skip collapsing<br/>latest turn"]
+    F -->|"No"| H["Trim turns, lazy images<br/>& attach code controls"]
