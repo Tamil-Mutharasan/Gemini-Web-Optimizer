@@ -8,17 +8,18 @@ Install one of these browser extensions:
 
 ## 2. Install the Script
 
-### Option A: One-Click Raw Install (Recommended)
-1. Open [`gemini-web-optimizer.js`](./gemini-web-optimizer.js) in this repository.
+### Option A: Copy from Raw View
+1. Open [`Gemini-Web-Optimizer.js`](./Gemini-Web-Optimizer.js) in this repository.
 2. Click the **Raw** button in the top-right corner of the code viewer.
-3. Your userscript manager will automatically detect the `.user.js` file and open the install prompt.
-4. Click **Confirm installation** (or **Install**).
+3. Select all (`Ctrl + A` / `Cmd + A`) and copy (`Ctrl + C` / `Cmd + C`).
+4. Click your userscript manager icon in the browser toolbar and create a **new script** (`+` button).
+5. Replace the template code with the copied script and save (`Ctrl + S` / `Cmd + S`).
 
-### Option B: Manual Install
-1. Click your userscript manager icon in the browser toolbar.
-2. Create a **new script** (`+` button).
-3. Replace the template code with the full contents of `gemini-web-optimizer.js`.
-4. Save (`Ctrl + S` / `Cmd + S`).
+*(Tip: If you rename the file to `Gemini-Web-Optimizer.user.js`, clicking **Raw** will typically trigger a one-click install prompt automatically in Violentmonkey and Tampermonkey.)*
+
+### Option B: Direct Raw Link
+You can also view the raw script directly here:
+[`https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Optimizer/main/Gemini-Web-Optimizer.js`](https://raw.githubusercontent.com/Tamil-Mutharasan/Gemini-Web-Optimizer/main/Gemini-Web-Optimizer.js)
 
 ## 3. Use It
 
