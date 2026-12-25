@@ -1,6 +1,6 @@
 <div align="center">
 
-# Gemini Web Turbo Optimizer
+# Gemini Web Optimizer
 
 **Lightweight userscript for keeping long `gemini.google.com` sessions fast and responsive.**
 
