@@ -9,7 +9,7 @@ Install one of these browser extensions:
 ## 2. Install the Script
 
 ### Option A: One-Click Raw Install (Recommended)
-1. Open [`gemini-web-turbo-optimizer.user.js`](./gemini-web-turbo-optimizer.user.js) in this repository.
+1. Open [`gemini-web-optimizer.js`](./gemini-web-optimizer.js) in this repository.
 2. Click the **Raw** button in the top-right corner of the code viewer.
 3. Your userscript manager will automatically detect the `.user.js` file and open the install prompt.
 4. Click **Confirm installation** (or **Install**).
@@ -17,7 +17,7 @@ Install one of these browser extensions:
 ### Option B: Manual Install
 1. Click your userscript manager icon in the browser toolbar.
 2. Create a **new script** (`+` button).
-3. Replace the template code with the full contents of `gemini-web-turbo-optimizer.user.js`.
+3. Replace the template code with the full contents of `gemini-web-optimizer.js`.
 4. Save (`Ctrl + S` / `Cmd + S`).
 
 ## 3. Use It
