@@ -90,3 +90,74 @@ flowchart LR
     D --> F{"Response<br/>streaming?"}
     F -->|"Yes"| G["Skip collapsing<br/>latest turn"]
     F -->|"No"| H["Trim turns, lazy images<br/>& attach code controls"]
+```
+
+- **Safe collapsed blocks:** Never sets `display`, `margin`, `border`, or `min-height` directly on Gemini's own wrappers, so collapsed code (e.g. behind *Show code*) stays completely hidden with no empty gaps.
+- **Lazy media:** Automatically sets `loading="lazy"` and `decoding="async"` on images inside older turns.
+
+---
+
+## Shortcuts
+
+Uses physical `e.code` keys so shortcuts work identically on **Windows, Linux, and macOS**.
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd> | Toggle optimizer **ON / OFF** |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd> | **Show / hide** older turns |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> | Toggle **backdrop blur** removal |
+| <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> | **Compact / expand** all large code blocks |
+
+<details>
+<summary><b>Extension Menu Commands (9 toggles)</b></summary>
+<br/>
+
+Accessible from the Violentmonkey / Tampermonkey toolbar icon on `gemini.google.com`:
+
+- `Optimize Gemini UI: ON / OFF (Alt+Shift+O)`
+- `Toggle: Trim Old Turns (Alt+Shift+T)`
+- `Toggle: Upward Scroll Limit`
+- `Toggle: No Backdrop Blur (Alt+Shift+G)`
+- `Toggle: Cap Code Height 58vh`
+- `Toggle: Compact Preview on Old Code`
+- `Compact All Large Code Blocks (Alt+Shift+F)`
+- `Expand All Large Code Blocks`
+- `Reset Floating Button Position`
+
+</details>
+
+---
+
+## Configuration
+
+Edit the `DEFAULTS` object at the top of [`Gemini-Web-Turbo-Optimizer.js`](./Gemini-Web-Turbo-Optimizer.js):
+
+| Key | Default | Description |
+| :--- | :---: | :--- |
+| `enabled` | `true` | Master switch for all optimizations |
+| `noAnim` | `true` | Disables `backdrop-filter` blur only |
+| `capCodeHeight` | `true` | Caps tall `<pre>` blocks at `58vh` |
+| `compactOldCode` | `true` | Collapses large code in older turns to `190px` |
+| `trimOldTurns` | `true` | Hides turns older than `keepTurns` |
+| `scrollLimit` | `true` | Clamps upward scroll to the first visible turn |
+| `keepTurns` | `5` | Recent turns kept visible (min `2`) |
+| `firstPaintTurns` | `2` | Turns painted immediately on chat open |
+| `largeSpanCount` | `200` | Syntax token (`<span>`) threshold for large code (min `40`) |
+| `largeCharCount` | `2500` | Character fallback when no syntax spans exist (min `500`) |
+| `btnX` / `btnY` | `null` | Saved floating pill coordinates |
+
+---
+
+## Privacy
+
+| Check | Details |
+| :--- | :--- |
+| **Network requests** | None (`fetch` / `XHR` not used) |
+| **Telemetry / tracking** | None |
+| **Local storage** | `GM_getValue` / `GM_setValue` for toggle states &amp; button position only |
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
