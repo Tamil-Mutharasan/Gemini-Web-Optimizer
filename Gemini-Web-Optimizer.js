@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Gemini Web Optimizer
-// @namespace    local.gemini.turbo
+// @namespace    local.gemini.opti
 // @version      1.0.0
 // @description  Lighter gemini.google.com with rounded code blocks, native chat spacing, old-turn trimming and a draggable ON/OFF button.
 // @match        https://gemini.google.com/*
